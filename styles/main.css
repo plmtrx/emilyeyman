@@ -112,12 +112,19 @@ img {
 
 /* --- Bio & Main Content Sections --- */
 .bio-section {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: 3rem;
+  width: 90%;
+  max-width: 1200px;
+  margin: 0 auto;       /* Centers the entire section on the page */
   padding-top: 2rem;
 }
 
 .text-div {
-  width: 70%;
-  margin-left: 3.8%;
+  flex: 1.5;            /* Gives the text 60% of the space automatically */
   padding-bottom: 1rem;
 }
 
@@ -144,6 +151,28 @@ img {
   font-size: 1.3rem;
   padding: 4% 0;
   text-align: justify;
+}
+
+.bio-image {
+  flex: 1;              /* Gives the image 40% of the space automatically */
+  max-width: 400px;
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+}
+
+/* Stacks the text and image vertically on smaller screens */
+@media (max-width: 768px) {
+  .bio-section {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .text-div,
+  .bio-image {
+    width: 100%;
+    max-width: 100%;
+  }
 }
 
 /* --- Homepage Photography --- */
